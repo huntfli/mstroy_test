@@ -118,6 +118,7 @@ const getDataPath: GetDataPath<ItemRow> = (data) => data.path
 <template>
   <section class="items-table">
     <header class="items-table__header">
+      <h2>Пример отображения в полностью развернутом виде:</h2>
       <small>Режим: просмотр</small>
     </header>
 

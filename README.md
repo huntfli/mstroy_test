@@ -1,54 +1,80 @@
-# mstroy
+# 🏗️ MStroy Frontend Test Assignment
 
-This template should help get you started developing with Vue 3 in Vite.
+Этот проект представляет собой реализацию тестового задания для позиции **Frontend Developer** в компании **MStroy**.  
+Цель — создать модуль отображения древовидной структуры с использованием **Vue 3**, **TypeScript** и **AG Grid**, а также разработать дерево-ориентированное хранилище данных.
 
-## Recommended IDE Setup
+---
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## 🚀 Стек технологий
 
-## Recommended Browser Setup
+- **Vue 3 (Composition API + script setup)**
+- **TypeScript**
+- **AG Grid Enterprise**
+- **Vitest + Vue Test Utils**
+- **Vite**
+- **ESLint + Prettier**
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd) 
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+---
 
-## Type Support for `.vue` Imports in TS
+# 📁 Основные модули
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+## 1️⃣ TreeStore — хранилище древовидной структуры
 
-## Customize configuration
+Класс `TreeStore` реализует высокопроизводительное дерево с использованием `Map`-индексов.
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+Поддерживает:
 
-## Project Setup
+- `getAll()` — вернуть полный список элементов
+- `getItem(id)` — получить элемент по ID
+- `getChildren(id)` — прямые дети
+- `getAllChildren(id)` — все потомки
+- `getAllParents(id)` — путь до корня
+- `addItem(item)` — добавление элемента
+- `removeItem(id)` — удаление элемента вместе с потомками
+- `updateItem(patch)` — частичное обновление, включая смену родителя
 
-```sh
-bun install
-```
+---
 
-### Compile and Hot-Reload for Development
+## 2️⃣ ItemsTable — компонент отображения дерева в AG Grid
 
-```sh
-bun dev
-```
+Компонент `ItemsTable.vue` формирует древовидное отображение на основе данных `TreeStore`.
 
-### Type-Check, Compile and Minify for Production
+Реализовано:
 
-```sh
-bun run build
-```
+- формирование `rowData` с полями:
+  - **category** — «Группа» или «Элемент»
+  - **path** — путь от корня
+- колонки:
+  - «№ п/п» — авто-нумерация строк
+  - «Наименование»
+  - «Категория» (autoGroupColumnDef)
+  - «Путь» — скрытая колонка
+- `treeData` режим AG Grid
+- автоматическое раскрытие всех групп
+- адаптивная ширина колонок
+- анимация строк
 
-### Run Unit Tests with [Vitest](https://vitest.dev/)
+---
 
-```sh
-bun test:unit
-```
+# 🧪 Тестирование
 
-### Lint with [ESLint](https://eslint.org/)
+Используется:
 
-```sh
-bun lint
+- **Vitest**
+- **Vue Test Utils**
+
+Покрыто:
+
+- методы `TreeStore`
+- рендеринг `ItemsTable`
+- вычисление `category`, `path`, `rowData`
+- работа `valueGetter` функций
+- конфигурация колонок AG Grid
+
+Запуск:
+
+```bash
+npm install
+npm run dev
+npm run test:unit
 ```
